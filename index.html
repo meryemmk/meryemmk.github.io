@@ -7,7 +7,7 @@
   <meta name="description" content="Portfolio of Meryem Khadrouni: human-centered design projects">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=DM+Serif+Display&family=Yellowtail&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=DM+Serif+Display&family=VT323&family=Yellowtail&display=swap" rel="stylesheet">
   <style>
     :root {
       --cream: #fff6e5;
@@ -224,6 +224,78 @@
     .yt { position: relative; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #000; }
     .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+
+    /* ===== retro appliances ===== */
+    .hero h1.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; margin:0; text-shadow:none; }
+    .appliances { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:30px 20px; align-items:end; margin:26px auto 30px; max-width:960px; }
+    .appl { text-align:center; min-width:0; }
+    .appl .cap { font-family:"Yellowtail",cursive; font-size:1.5rem; color:var(--pink-deep); margin-top:14px; display:block; }
+    .appl.m { transform:rotate(-1.5deg); } .appl.f { transform:rotate(1deg); } .appl.t { transform:rotate(-1deg); }
+
+    /* microwave */
+    .micro { background:var(--pink); border:3px solid var(--ink); border-radius:16px; box-shadow:var(--shadow); padding:14px; display:grid; grid-template-columns:1fr 64px; gap:12px; position:relative; }
+    .micro::after { content:""; position:absolute; left:18px; right:18px; bottom:-12px; height:9px; background:var(--ink); border-radius:0 0 8px 8px; z-index:-1; }
+    .m-door { border:3px solid var(--ink); border-radius:10px; background:#2b1a22; aspect-ratio:4/3.1; position:relative; overflow:hidden; display:grid; place-items:center; box-shadow: inset 0 0 36px rgba(255,190,90,.45); animation:glow 3s ease-in-out infinite; }
+    .m-door::before { content:""; position:absolute; inset:0; background:radial-gradient(rgba(0,0,0,.35) 1.2px, transparent 1.4px) 0 0/7px 7px; opacity:.5; }
+    .m-door::after { content:""; position:absolute; left:-20%; top:-30%; width:60%; height:160%; background:linear-gradient(100deg, transparent, rgba(255,255,255,.14), transparent); transform:rotate(12deg); }
+    .m-plate { position:absolute; left:14%; right:14%; bottom:9%; height:12%; border:2px solid rgba(255,230,170,.55); border-radius:50%; }
+    .m-name { position:relative; z-index:1; font-family:"Abril Fatface",serif; color:var(--butter); font-size:1.7rem; line-height:1.05; text-shadow:0 0 10px rgba(255,200,90,.9), 0 0 2px #fff3; padding-bottom:10px; }
+    .m-panel { display:flex; flex-direction:column; gap:8px; align-items:center; }
+    .m-led { width:100%; background:#1a0f12; border:2px solid var(--ink); border-radius:5px; color:#ff5a6e; font-family:"VT323",monospace; font-size:1.25rem; line-height:1.1; padding:2px 0; text-shadow:0 0 6px #ff3b57; overflow:hidden; white-space:nowrap; }
+    .m-led i { font-style:normal; animation:blink 1s steps(1) infinite; }
+    .m-keys { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; width:100%; }
+    .m-keys b { aspect-ratio:1; background:var(--butter); border:2px solid var(--ink); border-radius:4px; }
+    .m-keys b:nth-child(3n+2) { background:var(--mint); } .m-keys b:nth-child(3n) { background:var(--lavender); }
+    .m-start { width:100%; background:var(--rose); color:#fff; border:2px solid var(--ink); border-radius:999px; font-size:.55rem; font-weight:700; letter-spacing:1px; padding:3px 0; margin-top:auto; }
+    .m-handle { width:100%; height:8px; background:var(--paper); border:2px solid var(--ink); border-radius:4px; }
+
+    /* fridge */
+    .fridge { width:100%; max-width:300px; margin:0 auto; background:var(--mint); border:3px solid var(--ink); border-radius:34px 34px 12px 12px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+    .fridge .freezer { height:92px; border-bottom:3px solid var(--ink); position:relative; display:grid; place-items:center; }
+    .fridge .freezer span { font-family:"VT323",monospace; font-size:1.1rem; letter-spacing:3px; color:var(--ink); background:var(--paper); border:2px solid var(--ink); padding:0 12px; border-radius:4px; }
+    .fridge .door { min-height:260px; position:relative; padding:34px 8px 14px 32px; display:flex; flex-direction:column; justify-content:center; gap:7px; }
+    .fridge .handle { position:absolute; left:12px; width:9px; background:var(--paper); border:2px solid var(--ink); border-radius:5px; }
+    .fridge .freezer .handle { top:calc(100% - 52px); height:38px; }
+    .fridge .door > .handle { top:12px; height:58px; }
+    .mag-row { display:flex; gap:2px; flex-wrap:nowrap; }
+    .mag { width:22px; height:28px; flex:0 0 22px; display:grid; place-items:center; font-family:"Abril Fatface",serif; font-size:.95rem; color:var(--ink); border:2px solid var(--ink); border-radius:6px; box-shadow:2px 2px 0 var(--ink); background:var(--pink); }
+    .mag:nth-child(4n+2) { background:var(--butter); transform:rotate(-4deg); }
+    .mag:nth-child(4n+3) { background:var(--lavender); transform:rotate(3deg); }
+    .mag:nth-child(4n) { background:#fff; transform:rotate(-2deg); }
+    .fridge .note { position:absolute; right:14px; top:14px; width:34px; height:34px; display:grid; place-items:center; color:var(--rose); font-size:1.5rem; transform:rotate(12deg); }
+    .fridge .feet { display:flex; justify-content:space-between; padding:0 26px; margin-top:-2px; }
+    .fridge .feet i { width:22px; height:9px; background:var(--ink); border-radius:0 0 6px 6px; }
+
+    /* tv */
+    .tv { position:relative; padding-top:42px; }
+    .tv .ant { position:absolute; top:6px; left:50%; width:3px; height:46px; background:var(--ink); transform-origin:50% 100%; border-radius:2px; }
+    .tv .ant.l { transform:translateX(-50%) rotate(-30deg); } .tv .ant.r { transform:translateX(-50%) rotate(30deg); }
+    .tv .ant::before { content:""; position:absolute; top:-5px; left:-3px; width:9px; height:9px; border-radius:50%; background:var(--pink-deep); border:2px solid var(--ink); }
+    .tv .dome { position:absolute; top:40px; left:50%; width:44px; height:18px; transform:translateX(-50%); background:var(--pink); border:3px solid var(--ink); border-radius:22px 22px 0 0; z-index:1; }
+    .tv-body { background:var(--butter); border:3px solid var(--ink); border-radius:22px; box-shadow:var(--shadow); padding:14px; display:grid; grid-template-columns:1fr 46px; gap:10px; position:relative; }
+    .screen { border:3px solid var(--ink); border-radius:20px / 16px; background:radial-gradient(#173b30, #08140f 85%); aspect-ratio:4/3.1; position:relative; overflow:hidden; display:grid; place-items:center; box-shadow: inset 0 0 30px #000; }
+    .screen::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 2px, transparent 2px 4px); pointer-events:none; }
+    .screen::after { content:""; position:absolute; left:8%; top:6%; width:34%; height:14%; background:rgba(255,255,255,.12); border-radius:50%; transform:rotate(-14deg); }
+    .tv-name { font-family:"VT323",monospace; color:#c4ffe0; font-size:1.9rem; line-height:.95; letter-spacing:.04em; text-shadow:0 0 8px #6dffb0, 0 0 2px #fff; animation:flick 4s linear infinite; position:relative; z-index:1; }
+    .tv-ch { position:absolute; top:6px; right:10px; font-family:"VT323",monospace; color:#6dffb0; font-size:1rem; z-index:1; }
+    .tv-play { position:absolute; bottom:6px; left:10px; font-family:"VT323",monospace; color:#6dffb0; font-size:1rem; z-index:1; animation:blink 1.2s steps(1) infinite; }
+    .tv-side { display:flex; flex-direction:column; align-items:center; gap:10px; padding-top:4px; }
+    .knob { width:32px; height:32px; border-radius:50%; background:var(--pink); border:3px solid var(--ink); position:relative; box-shadow:2px 2px 0 var(--ink); }
+    .knob::after { content:""; position:absolute; left:50%; top:2px; width:3px; height:11px; background:var(--ink); transform:translateX(-50%) rotate(35deg); transform-origin:50% 12px; border-radius:2px; }
+    .knob.b { background:var(--mint); } .knob.b::after { transform:translateX(-50%) rotate(-50deg); }
+    .grille { width:100%; flex:1; min-height:40px; background:repeating-linear-gradient(0deg, var(--ink) 0 2px, transparent 2px 6px); opacity:.75; border-radius:3px; }
+    .tv .feet { display:flex; justify-content:space-between; padding:0 30px; }
+    .tv .feet i { width:20px; height:9px; background:var(--ink); border-radius:0 0 6px 6px; }
+
+    @keyframes blink { 50% { opacity:0; } }
+    @keyframes glow { 50% { box-shadow: inset 0 0 46px rgba(255,190,90,.7); } }
+    @keyframes flick { 0%,100% { opacity:1; } 92% { opacity:1; } 93% { opacity:.78; } 95% { opacity:1; } 97% { opacity:.85; } }
+    @media (prefers-reduced-motion: reduce) { .m-door, .m-led i, .tv-name, .tv-play { animation:none; } }
+    @media (max-width: 900px) {
+      .appliances { grid-template-columns:1fr; justify-items:center; gap:44px; }
+      .appl { width:100%; max-width:330px; }
+    }
+
     /* contact */
     .contact { text-align: center; }
     .contact .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 20px; }
@@ -255,7 +327,48 @@
     <!-- HERO -->
     <section class="hero" id="home">
       <span class="hi">hello, I'm</span>
-      <h1>Meryem Khadrouni</h1>
+      <h1 class="sr-only">Meryem Khadrouni</h1>
+      <div class="appliances" aria-hidden="true">
+
+        <div class="appl m">
+          <div class="micro">
+            <div class="m-door"><div class="m-name">Meryem<br>Khadrouni</div><div class="m-plate"></div></div>
+            <div class="m-panel">
+              <div class="m-led">12<i>:</i>00</div>
+              <div class="m-keys"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+              <div class="m-start">START</div>
+              <div class="m-handle"></div>
+            </div>
+          </div>
+          <span class="cap">heating up...</span>
+        </div>
+
+        <div class="appl f">
+          <div class="fridge">
+            <div class="freezer"><i class="handle"></i><span>COOL</span></div>
+            <div class="door">
+              <i class="handle"></i><span class="note">&#9829;</span>
+              <div class="mag-row"><span class="mag">M</span><span class="mag">E</span><span class="mag">R</span><span class="mag">Y</span><span class="mag">E</span><span class="mag">M</span></div>
+              <div class="mag-row"><span class="mag">K</span><span class="mag">H</span><span class="mag">A</span><span class="mag">D</span><span class="mag">R</span><span class="mag">O</span><span class="mag">U</span><span class="mag">N</span><span class="mag">I</span></div>
+            </div>
+          </div>
+          <div class="fridge feet-wrap" style="all:unset;display:block;max-width:300px;margin:0 auto"><div class="feet" style="display:flex;justify-content:space-between;padding:0 26px"><i style="width:22px;height:9px;background:var(--ink);border-radius:0 0 6px 6px"></i><i style="width:22px;height:9px;background:var(--ink);border-radius:0 0 6px 6px"></i></div></div>
+          <span class="cap">keeping it cool</span>
+        </div>
+
+        <div class="appl t">
+          <div class="tv">
+            <i class="ant l"></i><i class="ant r"></i><i class="dome"></i>
+            <div class="tv-body">
+              <div class="screen"><span class="tv-ch">CH 03</span><div class="tv-name">MERYEM<br>KHADROUNI</div><span class="tv-play">&#9654; PLAY</span></div>
+              <div class="tv-side"><i class="knob"></i><i class="knob b"></i><div class="grille"></div></div>
+            </div>
+            <div class="feet"><i></i><i></i></div>
+          </div>
+          <span class="cap">now showing</span>
+        </div>
+
+      </div>
       <div class="tagline">&#9829; Human-Centered Design &#9829;</div>
       <p class="intro">
         I design things around real people, from NYC subway wayfinding to a pair of boots.
