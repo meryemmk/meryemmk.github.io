@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title> Meryem Khadrouni | Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name">
+  <title>Meryem Khadrouni | Portfolio</title>
+  <meta name="description" content="Portfolio of Meryem Khadrouni: human-centered design projects">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=DM+Serif+Display&family=Yellowtail&display=swap" rel="stylesheet">
@@ -190,6 +190,33 @@
     .card p { font-size: .95rem; margin: 6px 0 12px; }
     .card a { font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: .8rem; }
 
+
+    /* photo */
+    .polaroid .photo { padding: 0; overflow: hidden; display: block; }
+    .polaroid .photo img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; display: block; }
+
+    /* project groups */
+    .group-title {
+      font-family: "DM Serif Display", serif; font-size: 1.7rem; color: var(--rose);
+      margin: 38px 0 4px; text-align: left;
+    }
+    .group-note { margin-bottom: 18px; }
+    .card .thumb {
+      height: 190px; padding: 0; background: var(--paper);
+      overflow: hidden; display: block;
+    }
+    .card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .card .num {
+      display: inline-block; background: var(--butter); border: 2px solid var(--ink); border-radius: 999px;
+      font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0 12px; margin-bottom: 6px;
+    }
+    .card:nth-child(2) .num { background: var(--mint); }
+    .card:nth-child(3) .num { background: var(--lavender); }
+    .card .links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    .cards.four { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 680px) { .cards.four { grid-template-columns: 1fr; } }
+
     /* contact */
     .contact { text-align: center; }
     .contact .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 20px; }
@@ -211,7 +238,6 @@
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
-    <a href="#portfolio">Portfolio</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -222,11 +248,12 @@
     <section class="hero" id="home">
       <span class="hi">hello, I'm</span>
       <h1>Meryem Khadrouni</h1>
-      <div class="tagline">&#9829; Your Job Title Here &#9829;</div>
+      <div class="tagline">&#9829; Human-Centered Design &#9829;</div>
       <p class="intro">
+        I design things around real people, from NYC subway wayfinding to a pair of boots.
         Welcome to my little corner of the internet!
       </p>
-      <a class="btn" href="#portfolio">View My Work</a>
+      <a class="btn" href="#projects">View My Work</a>
       <a class="btn alt" href="#contact">Say Hi</a>
     </section>
 
@@ -237,39 +264,24 @@
         <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>about.txt</span></div>
         <div class="window-body about-grid">
           <div class="polaroid">
-            <!-- To use a photo: upload photo.jpg to your repo, then change the style below to:
-                 style="background-image:url('photo.jpg')" and delete the text inside the div -->
-            <div class="photo">your photo here</div>
+            <div class="photo"><img src="photo.jpg" alt="Portrait of Meryem Khadrouni"></div>
             <p>that's me!</p>
           </div>
           <div>
             <p>
-              I am currently a senior at Columbia University studying Operation Research: Financial Engineering. 
+              I'm Meryem, and I like figuring out why everyday things frustrate people, then
+              redesigning them so they don't. My work spans user research, interviews, sketching
+              and prototyping, whether I'm untangling how riders find their way through the NYC
+              subway or designing shoes for someone else's comfort.
             </p>
             <div class="tags">
-              <span class="tag">SQL </span>
-              <span class="tag">Python</span>
-              <span class="tag">Java </span>
-              <span class="tag">Skill Four</span>
-              <span class="tag">Skill Five</span>
+              <span class="tag">User Research</span>
+              <span class="tag">Interviews</span>
+              <span class="tag">Prototyping</span>
+              <span class="tag">Sketching</span>
+              <span class="tag">Wayfinding</span>
+              <span class="tag">Product Design</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PDF PORTFOLIO -->
-    <section id="portfolio">
-      <h2><small>take a peek</small>My Portfolio</h2>
-      <p class="sub">Flip through my work below, or download it to keep!</p>
-      <div class="window">
-        <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>portfolio.pdf</span></div>
-        <div class="window-body">
-          <!-- Upload your PDF to the repo and name it exactly: portfolio.pdf -->
-          <iframe class="pdf-frame" src="portfolio.pdf" title="My portfolio PDF"></iframe>
-          <div class="pdf-actions">
-            <a class="btn" href="portfolio.pdf" target="_blank" rel="noopener">Open Full Screen</a>
-            <a class="btn alt" href="portfolio.pdf" download>Download PDF</a>
           </div>
         </div>
       </div>
@@ -277,34 +289,103 @@
 
     <!-- PROJECTS -->
     <section id="projects">
-      <h2><small>favorites</small>Selected Projects</h2>
-      <p class="sub">A few things I'm proud of.</p>
-      <div class="cards">
+      <h2><small>take a peek</small>My Portfolio</h2>
+      <p class="sub">Tap any cover to open the full PDF, or download it to keep!</p>
+
+      <h3 class="group-title">MetroMemo: Team 5 Case Study</h3>
+      <p class="group-note">A group project on making the NYC subway easier to navigate, from research to final concept. Team: Meryem Khadrouni, Nandita Radhakrishnan, Zadia Rutty-Turner and Mingxi Wu.</p>
+      <div class="cards four">
         <article class="card">
-          <div class="thumb">01</div>
+          <a class="thumb" href="1-research-and-problem.pdf" target="_blank" rel="noopener" aria-label="Open Research &amp; Problem"><img src="thumb-1-research-and-problem.jpg" alt="First page of the Research and Problem PDF"></a>
           <div class="body">
-            <h3>Project One</h3>
-            <p>One or two lines describing what it is and what you did.</p>
-            <a href="#">See more &rarr;</a>
+            <span class="num">Step 1</span>
+            <h3>Research &amp; Problem</h3>
+            <p>How does NYC subway and bus design make transit intuitive? Secondary research plus interviews with tourists and commuters to find where riders get lost.</p>
+            <div class="links">
+              <a href="1-research-and-problem.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="1-research-and-problem.pdf" download>Download</a>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="thumb">02</div>
+          <a class="thumb" href="2-ideas-and-competition.pdf" target="_blank" rel="noopener" aria-label="Open Ideas &amp; Competition"><img src="thumb-2-ideas-and-competition.jpg" alt="Title slide of Ideas and Competition"></a>
           <div class="body">
-            <h3>Project Two</h3>
-            <p>One or two lines describing what it is and what you did.</p>
-            <a href="#">See more &rarr;</a>
+            <span class="num">Step 2</span>
+            <h3>Ideas &amp; Competition</h3>
+            <p>Four ideas for clearer information: platform screens, personalized disruption alerts, on-board screens and subway WiFi, weighed against competitors.</p>
+            <div class="links">
+              <a href="2-ideas-and-competition.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="2-ideas-and-competition.pdf" download>Download</a>
+            </div>
           </div>
         </article>
         <article class="card">
-          <div class="thumb">03</div>
+          <a class="thumb" href="3-evaluation-and-choice.pdf" target="_blank" rel="noopener" aria-label="Open Evaluation &amp; Choice"><img src="thumb-3-evaluation-and-choice.jpg" alt="Title slide of Evaluation and Choice"></a>
           <div class="body">
-            <h3>Project Three</h3>
-            <p>One or two lines describing what it is and what you did.</p>
-            <a href="#">See more &rarr;</a>
+            <span class="num">Step 3</span>
+            <h3>Evaluation &amp; Choice</h3>
+            <p>Prototyping and testing each idea to decide which solution best helps riders make decisions in the moment.</p>
+            <div class="links">
+              <a href="3-evaluation-and-choice.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="3-evaluation-and-choice.pdf" download>Download</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="4-metromemo-design-document.pdf" target="_blank" rel="noopener" aria-label="Open MetroMemo: Design Document"><img src="thumb-4-metromemo-design-document.jpg" alt="Title slide of the MetroMemo Design Document"></a>
+          <div class="body">
+            <span class="num">Final</span>
+            <h3>MetroMemo: Design Document</h3>
+            <p>The final concept: a phone alert that cuts through noisy announcements when your train pulls in. Includes pitch, audience, insights and comparison to alternatives.</p>
+            <div class="links">
+              <a href="4-metromemo-design-document.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="4-metromemo-design-document.pdf" download>Download</a>
+            </div>
           </div>
         </article>
       </div>
+
+      <h3 class="group-title">Product Design Studies</h3>
+      <p class="group-note">Individual work on designing for and learning from real people.</p>
+      <div class="cards">
+        <article class="card">
+          <a class="thumb" href="design-shoes-for-your-partner.pdf" target="_blank" rel="noopener" aria-label="Open Design Shoes for Your Partner"><img src="thumb-design-shoes-for-your-partner.jpg" alt="Annotated boot sketch"></a>
+          <div class="body">
+            <span class="num">Sketch</span>
+            <h3>Design Shoes for Your Partner</h3>
+            <p>Boots designed for a real person: annotated sketches covering heel height, sole grip, materials and her everyday needs.</p>
+            <div class="links">
+              <a href="design-shoes-for-your-partner.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="design-shoes-for-your-partner.pdf" download>Download</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="redesigning-the-shoes.pdf" target="_blank" rel="noopener" aria-label="Open Redesigning the Shoes!"><img src="thumb-redesigning-the-shoes.jpg" alt="First page of Redesigning the Shoes"></a>
+          <div class="body">
+            <span class="num">Redesign</span>
+            <h3>Redesigning the Shoes!</h3>
+            <p>I compared my design with an AI version, gathered feedback from the wearer and refined the toe, color, heel, sole and leather.</p>
+            <div class="links">
+              <a href="redesigning-the-shoes.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="redesigning-the-shoes.pdf" download>Download</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="design-decode.pdf" target="_blank" rel="noopener" aria-label="Open Design Decode"><img src="thumb-design-decode.jpg" alt="Annotated nail polish sketch"></a>
+          <div class="body">
+            <span class="num">Analysis</span>
+            <h3>Design Decode</h3>
+            <p>A hand-annotated product teardown of nail polish: what the bottle and grip get right, plus why one competitor beat the others.</p>
+            <div class="links">
+              <a href="design-decode.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="design-decode.pdf" download>Download</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
     </section>
 
     <!-- CONTACT -->
@@ -313,11 +394,9 @@
         <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>contact.me</span></div>
         <div class="window-body contact">
           <h2><small>let's work together</small>Get In Touch</h2>
-          <p>Have a project, job, or collab in mind? I'd love to hear from you!</p>
+          <p>Have a project, job, or collab in mind? I'd love to hear from you. Message me on LinkedIn!</p>
           <div class="links">
-            <a class="btn" href="mailto:you@example.com">Email Me</a>
-            <a class="btn alt" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="btn" href="https://www.instagram.com/yourname" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn" href="https://www.linkedin.com/in/meryem-khadrouni-54b080267/" target="_blank" rel="noopener">Find Me on LinkedIn</a>
           </div>
         </div>
       </div>
@@ -328,7 +407,7 @@
   <div class="checker"></div>
   <footer>
     <span class="script">thanks for visiting!</span>
-    &copy; <span id="year">2026</span> Your Name &#9829; All rights reserved
+    &copy; <span id="year">2026</span> Meryem Khadrouni &#9829; All rights reserved
   </footer>
 
   <script>
