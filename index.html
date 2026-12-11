@@ -217,6 +217,13 @@
     .cards.four { grid-template-columns: repeat(2, 1fr); }
     @media (max-width: 680px) { .cards.four { grid-template-columns: 1fr; } }
 
+    .video-frame { width: 100%; max-height: 80vh; display: block; background: #000; border: 3px solid var(--ink); border-radius: 8px; }
+    .card .thumb.noimg { display: grid; place-items: center; background: var(--lavender); font-family: "Abril Fatface", serif; font-size: 1.8rem; text-align: center; color: var(--ink); text-decoration: none; padding: 10px; }
+    .cards.four { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+    .yt { position: relative; aspect-ratio: 16 / 9; border: 3px solid var(--ink); border-radius: 8px; overflow: hidden; background: #000; }
+    .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
     /* contact */
     .contact { text-align: center; }
     .contact .links { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 20px; }
@@ -238,6 +245,7 @@
   <nav>
     <a href="#home">Home</a>
     <a href="#about">About</a>
+    <a href="#video">Video</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -287,6 +295,21 @@
       </div>
     </section>
 
+    <!-- VIDEO -->
+    <section id="video">
+      <h2><small>press play</small>MetroMemo Final Video</h2>
+      <p class="sub">Our Team 5 final presentation of MetroMemo.</p>
+      <div class="window">
+        <div class="window-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>metromemo.mp4</span></div>
+        <div class="window-body">
+          <div class="yt"><iframe src="https://www.youtube.com/embed/I5lgCPP2Ipk" title="MetroMemo final video, Team 5" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+          <div class="pdf-actions">
+            <a class="btn alt" href="https://youtu.be/I5lgCPP2Ipk" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects">
       <h2><small>take a peek</small>My Portfolio</h2>
@@ -328,6 +351,18 @@
             <div class="links">
               <a href="3-evaluation-and-choice.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
               <a href="3-evaluation-and-choice.pdf" download>Download</a>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="thumb" href="pitch-and-prototype.pdf" target="_blank" rel="noopener" aria-label="Open Pitch and Prototype"><img src="thumb-pitch-and-prototype.jpg" alt="First page of Pitch and Prototype"></a>
+          <div class="body">
+            <span class="num">Step 4</span>
+            <h3>Pitch &amp; Prototype</h3>
+            <p>The pitch deck and prototype for MetroMemo, presented to the class.</p>
+            <div class="links">
+              <a href="pitch-and-prototype.pdf" target="_blank" rel="noopener">View PDF &rarr;</a>
+              <a href="pitch-and-prototype.pdf" download>Download</a>
             </div>
           </div>
         </article>
